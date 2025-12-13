@@ -5,6 +5,12 @@ This system allows users to create, update, and view their own incidents, while 
 
 ---
 
+# API Documentation(Postman)
+
+Link -> [API](https://documenter.getpostman.com/view/34631293/2sB3dTrnMH)
+
+---
+
 
 ## Database Schema
 
