@@ -1,21 +1,21 @@
 const express = require("express");
 const router = express.Router();
-const {body} = require("express-validator");
+const { body } = require("express-validator");
 const UserController = require("../controllers/user.controller");
 const authmiddleware = require("../middleware/auth.middleware");
 
-router.post('/register',[
-    body('email').isEmail().withMessage('Invalid Email'),
-    body('fullname.firstname').isLength({ min: 3 }).withMessage('First name must be at least 3 characters long'),
-    body('password').isLength({ min: 6 }).withMessage('Password must be at least 6 characters long')
-], 
+router.post('/register', [
+  body('email').isEmail().withMessage('Invalid Email'),
+  body('fullname.firstname').isLength({ min: 3 }).withMessage('First name must be at least 3 characters long'),
+  body('password').isLength({ min: 6 }).withMessage('Password must be at least 6 characters long')
+],
   UserController.registerUser
 );
 
-router.post('/login',[
-    body('email').isEmail().withMessage('Invalid Email'),
-    body('password').isLength({ min: 6 }).withMessage('Password must be at least 6 characters long')
-], 
+router.post('/login', [
+  body('email').isEmail().withMessage('Invalid Email'),
+  body('password').isLength({ min: 6 }).withMessage('Password must be at least 6 characters long')
+],
   UserController.loginUser
 );
 
@@ -32,6 +32,8 @@ router.delete('/deleteprofile', authmiddleware.authUser, UserController.deleteUs
 
 router.get('/logout', authmiddleware.authUser, UserController.logoutUser);
 
-router.post('/password/forgot',authmiddleware.authUser,UserController.forgotPassord);
-router.put('/password/reset/:token',authmiddleware.authUser,UserController.resetPassword)
+router.post('/password/forgot', authmiddleware.authUser, UserController.forgotPassord);
+router.put('/password/reset/:token', authmiddleware.authUser, UserController.resetPassword)
 module.exports = router;
+
+// Hello
